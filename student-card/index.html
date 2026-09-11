@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitt studentkort</title>
+<style>
+  :root {
+    --ths-blue-dark: #0c1f4b;
+    --ths-blue: #1a3a8f;
+    --ths-blue-light: #3a63c7;
+    --bg: #eef1f7;
+    --text: #1c1f26;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 64px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    margin: 0 0 4px;
+  }
+  p.sub {
+    color: var(--muted);
+    margin: 0 0 28px;
+    text-align: center;
+    max-width: 420px;
+    font-size: 0.92rem;
+  }
+  .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .form {
+    width: 100%;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .form label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--muted);
+  }
+  .form input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #d5d8e0;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  .form input:focus {
+    outline: 2px solid var(--ths-blue-light);
+    outline-offset: 1px;
+  }
+
+  /* Card */
+  .card {
+    width: 340px;
+    max-width: 100%;
+    aspect-ratio: 85.6 / 54;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 100% 0%, var(--ths-blue-light) 0%, transparent 55%),
+      linear-gradient(135deg, var(--ths-blue) 0%, var(--ths-blue-dark) 75%);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(12, 31, 75, 0.35);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      115deg,
+      rgba(255,255,255,0.05) 0px,
+      rgba(255,255,255,0.05) 2px,
+      transparent 2px,
+      transparent 18px
+    );
+    pointer-events: none;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 1;
+  }
+  .ths-mark {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .ths-mark .glyph {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: #fff;
+    position: relative;
+  }
+  .ths-mark .glyph::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    background: var(--ths-blue-dark);
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  }
+  .ths-mark .wordmark {
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .kth-mark {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: right;
+    line-height: 1.25;
+    opacity: 0.92;
+  }
+
+  .card-mid {
+    z-index: 1;
+  }
+  .card-name {
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.15;
+    word-break: break-word;
+    min-height: 1.3em;
+  }
+  .card-program {
+    margin-top: 4px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+  .card-school {
+    font-size: 0.72rem;
+    opacity: 0.75;
+  }
+
+  .card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 1;
+  }
+  .card-label {
+    font-size: 0.62rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .card-id {
+    font-size: 0.72rem;
+    font-family: "Courier New", monospace;
+    letter-spacing: 1px;
+    opacity: 0.9;
+  }
+  .card-valid {
+    font-size: 0.62rem;
+    opacity: 0.75;
+    margin-top: 2px;
+  }
+  .qr {
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    padding: 3px;
+    gap: 1px;
+  }
+  .qr div { background: transparent; }
+  .qr div.on { background: var(--ths-blue-dark); }
+
+  footer {
+    margin-top: 36px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Mitt studentkort</h1>
+  <p class="sub">Skriv in ditt namn nedan för att visa upp ditt digitala studentkort i THS-format.</p>
+
+  <div class="layout">
+    <div class="form">
+      <label for="name">Namn</label>
+      <input id="name" type="text" placeholder="För- och efternamn" autocomplete="name" maxlength="40">
+    </div>
+
+    <div class="card" id="card">
+      <div class="card-top">
+        <div class="ths-mark">
+          <div class="glyph"></div>
+          <div class="wordmark">THS</div>
+        </div>
+        <div class="kth-mark">KTH<br>KUNGLIGA TEKNISKA<br>HÖGSKOLAN</div>
+      </div>
+
+      <div class="card-mid">
+        <div class="card-name" id="cardName">Ditt namn</div>
+        <div class="card-program">Civilingenjör, Industriell ekonomi</div>
+        <div class="card-school">Kungliga Tekniska högskolan, Stockholm</div>
+      </div>
+
+      <div class="card-bottom">
+        <div>
+          <div class="card-label">Studentkort</div>
+          <div class="card-id" id="cardId">KTH-000000</div>
+          <div class="card-valid" id="cardValid">Giltigt läsår 2026/2027</div>
+        </div>
+        <div class="qr" id="qr"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Digital kopia · inte ett officiellt THS/KTH-dokument</footer>
+
+<script>
+  const nameInput = document.getElementById('name');
+  const cardName = document.getElementById('cardName');
+  const cardId = document.getElementById('cardId');
+  const cardValid = document.getElementById('cardValid');
+  const qr = document.getElementById('qr');
+
+  function studentIdFromName(name) {
+    let hash = 0;
+    for (let i = 0; i < name.length; i++) {
+      hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+    }
+    const digits = String(hash % 1000000).padStart(6, '0');
+    return `KTH-${digits}`;
+  }
+
+  function currentAcademicYear() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const startYear = now.getMonth() >= 6 ? y : y - 1; // ny läsårsstart i juli
+    return `${startYear}/${startYear + 1}`;
+  }
+
+  function renderQr(seed) {
+    qr.innerHTML = '';
+    let s = seed || 1;
+    for (let i = 0; i < 25; i++) {
+      s = (s * 1103515245 + 12345) & 0x7fffffff;
+      const cell = document.createElement('div');
+      if ((s % 5) !== 0) cell.classList.add('on');
+      qr.appendChild(cell);
+    }
+  }
+
+  function update() {
+    const value = nameInput.value.trim();
+    cardName.textContent = value || 'Ditt namn';
+    cardId.textContent = studentIdFromName(value || 'student');
+    cardValid.textContent = `Giltigt läsår ${currentAcademicYear()}`;
+    renderQr(value.length ? value.charCodeAt(0) * value.length + 1 : 1);
+  }
+
+  nameInput.addEventListener('input', () => {
+    update();
+    try { localStorage.setItem('studentcard-name', nameInput.value); } catch (e) {}
+  });
+
+  try {
+    const saved = localStorage.getItem('studentcard-name');
+    if (saved) nameInput.value = saved;
+  } catch (e) {}
+
+  update();
+</script>
+
+</body>
+</html>
